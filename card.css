@@ -1,0 +1,115 @@
+.ec1-card, .ec1-card * { box-sizing:border-box }
+.ec1-card {
+  width:100%; height:100%; position:relative; overflow:hidden; isolation:isolate;
+  border-radius:inherit; text-align:center; perspective:1100px;
+  font:normal 16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  color:var(--ec1-ink); background:var(--ec1-paper); letter-spacing:normal;
+  -webkit-tap-highlight-color:transparent; -webkit-text-size-adjust:100%;
+}
+.ec1-dog {
+  --ec1-paper: radial-gradient(#c48f5019 .75px,transparent .9px) 0 0/6px 6px,
+               radial-gradient(ellipse at 50% 43%,#fff8e6 25%,#ffdfbd);
+  --ec1-ink:#783829;
+}
+.ec1-sky {
+  --ec1-paper: radial-gradient(#fff9 0.7px,transparent 1px) 5px 7px/57px 51px,
+               radial-gradient(#f7dca480 .8px,transparent 1px) 19px 20px/39px 65px,
+               radial-gradient(ellipse at 52% 30%,#455b93,#203463 55%,#132244);
+  --ec1-ink:#ffe9bc;
+}
+.ec1-card svg { display:block; width:100%; height:100%; overflow:hidden; pointer-events:none }
+.ec1-card button {
+  display:block; appearance:none; -webkit-appearance:none; padding:0; margin:0;
+  border:0; border-radius:0; box-shadow:none; min-width:0; min-height:0; width:auto; height:auto;
+  cursor:pointer; color:inherit; background:transparent; font:inherit; letter-spacing:inherit;
+}
+.ec1-card button:focus-visible { outline:2px dashed currentColor; outline-offset:-3px }
+.ec1-card .ec1-cover {
+  position:absolute; inset:0; z-index:3; width:100%; height:100%;
+  background:var(--ec1-paper); user-select:none; -webkit-user-select:none;
+  transform-origin:left center; opacity:1;
+}
+.ec1-dog .ec1-cover,.ec1-card .ec1-pendant { touch-action:none }
+.ec1-hat { transition:transform .3s ease-out }
+.ec1-arrow { animation:ec1-up 3s infinite }
+.ec1-mini .ec1-arrow { display:none }
+.ec1-prompt {
+  display:block; position:absolute; left:0; width:100%; bottom:13.7%; pointer-events:none;
+  font-size:15px; font-weight:600; letter-spacing:.07em; line-height:1.25; animation:ec1-pulse 3s infinite;
+}
+.ec1-card .ec1-skip {
+  position:absolute; bottom:5%; left:50%; transform:translateX(-50%);
+  z-index:4; text-decoration:underline; text-underline-offset:4px; font-size:13px;
+  padding:0 12px; height:9%; min-height:25px; white-space:nowrap;
+}
+.ec1-page { position:absolute; inset:0 0 12% }
+.ec1-scroll {
+  position:absolute; inset:0; overflow-y:auto; padding:20px 10% 24px;
+  overscroll-behavior:contain; scrollbar-width:thin; outline-offset:-4px;
+}
+.ec1-dog .ec1-scroll {
+  inset:5% 5% 1%; padding:7% 7% 24px; background:#fffdf3; border-radius:10px;
+  border:1px solid #e6b885; box-shadow:0 6px 0 -3px #ffedc6,0 9px 0 -5px #ba745255;
+}
+.ec1-title {
+  font:italic 28px/1.25 Georgia,serif; text-align:center;
+  color:#ce4833; padding-bottom:9px; border-bottom:2px dotted #e8bd8f; margin-bottom:14px;
+}
+.ec1-name { display:block; text-align:left; font-weight:700; overflow-wrap:anywhere; font-size:1.12em }
+.ec1-ink { display:inline-block; white-space:pre }
+.ec1-card .ec1-text, .ec1-card .ec1-signature, .ec1-caption {
+  overflow-wrap:anywhere; white-space:pre-wrap; text-align:left; margin:12px 0 0;
+  font-size:inherit; font-weight:400; letter-spacing:.035em; line-height:1.88; color:inherit;
+}
+.ec1-card .ec1-signature { text-align:right; padding-bottom:6px; font-weight:600 }
+.ec1-card .ec1-signature::before { content:"—  " }
+.ec1-frame {
+  width:63%; max-width:202px; background:#fffaf2; margin:2% auto 9%;
+  transform:rotate(-4deg); padding:8px 8px 12px; box-shadow:0 7px 20px #030b254d;
+}
+.ec1-frame::before {
+  content:""; position:absolute; left:31%; top:-8px; height:18px; width:38%;
+  background:repeating-linear-gradient(45deg,#edc99099 0 5px,#fae2ae99 5px 9px);
+  transform:rotate(8deg);
+}
+.ec1-card .ec1-photo,.ec1-empty {
+  display:block; width:100%; height:auto; max-width:none; object-fit:contain;
+  border-radius:0; background:#c9d5ef; color:#fff;
+}
+.ec1-empty { line-height:3; font-size:40px }
+.ec1-frame .ec1-caption { text-align:center; color:#453e42; font-size:14px; margin:7px 0 0; line-height:1.45 }
+.ec1-card .ec1-pendant {
+  width:14%; max-width:55px; height:105px; position:absolute; left:4%; top:-3px;
+  transform-origin:center top; filter:drop-shadow(0 2px 3px #131c40);
+}
+.ec1-pendant svg { position:absolute; top:0; height:auto }
+.ec1-card .ec1-right { left:auto; right:4%; top:-22px }
+.ec1-actions { position:absolute; bottom:0; width:100%; height:12%; display:flex; justify-content:center; align-items:center; gap:6% }
+.ec1-actions button {
+  font-size:14px; white-space:nowrap; border-radius:24px; padding:0 15px; height:75%; max-height:42px;
+}
+.ec1-actions .ec1-again { border:1px solid currentColor }
+.ec1-actions .ec1-full { text-decoration:underline; text-underline-offset:4px }
+.ec1-card .ec1-reader {
+  position:fixed; z-index:500; inset:0; margin:0; padding:0 7% 40px; border:0;
+  width:100%; height:100%; max-height:none; max-width:none; overflow:auto; overscroll-behavior:contain;
+  background:#fffdf6; color:#392b25; font-size:18px; text-align:left;
+}
+.ec1-reader .ec1-done { position:sticky; top:0; width:100%; padding:18px 0; text-align:right; background:#fffdf6; font-size:15px; color:#863f33 }
+.ec1-reveal.ec1-dog .ec1-cover { animation:ec1-pull .55s ease-in forwards }
+.ec1-reveal.ec1-dog .ec1-scroll { animation:ec1-slide .72s cubic-bezier(.2,.7,.25,1) backwards }
+.ec1-reveal.ec1-sky .ec1-cover { animation:ec1-turn .85s ease-in-out forwards }
+.ec1-reveal .ec1-title,.ec1-reveal .ec1-ink { animation:ec1-write .35s .43s backwards }
+.ec1-reveal.ec1-dog .ec1-text,.ec1-reveal.ec1-dog .ec1-signature { animation:ec1-fade .55s 1.3s backwards }
+@keyframes ec1-pull { to { transform:translateY(-65%); opacity:0 } }
+@keyframes ec1-slide { from { transform:translateY(100%) } }
+@keyframes ec1-turn { to { transform:rotateY(-118deg); opacity:0 } }
+@keyframes ec1-write { from { clip-path:inset(0 100% 0 0) } to { clip-path:inset(0) } }
+@keyframes ec1-fade { from { opacity:0 } }
+@keyframes ec1-up { 25%,75% { transform:none } 10% { transform:translateY(-10px) } }
+@keyframes ec1-pulse { 8% { transform:scale(1.05) } 20% { transform:none } }
+.ec1-paused * { animation-play-state:paused!important }
+@media (prefers-reduced-motion:reduce) {
+  .ec1-card * { animation:none!important; transition:none!important }
+  .ec1-reveal .ec1-cover { display:none }
+}

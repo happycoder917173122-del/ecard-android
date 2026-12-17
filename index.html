@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#fffaf2">
+  <title>一纸生日 · 互动贺卡</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./pages.css">
+  <link rel="stylesheet" href="./card.css">
+  <script src="./card.js" defer></script>
+  <script src="./pages.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><span aria-hidden="true">♥</span>一纸生日</header>
+    <h1 id="title">有一份祝福等你拆开</h1>
+    <div id="examples" role="group" aria-label="选择试玩模板" hidden>
+      <button type="button" data-template="T01">小狗送礼物</button>
+      <button type="button" data-template="T02">星星相册</button>
+    </div>
+    <noscript>请启用 JavaScript 后重新打开此页。</noscript>
+    <p id="status" role="status"></p>
+    <section id="card" aria-label="互动生日贺卡" hidden></section>
+    <footer>
+      <p id="demo" hidden>你正在试玩示例贺卡。</p>
+      <p id="privacy" hidden>贺卡在本机解密，完整链接包含内容和密钥。<br>任何持有链接的人都能查看。请谨慎转发。</p>
+      <p>静态贺卡链接无法撤销，也不会自动过期。</p>
+    </footer>
+  </main>
+</body>
+</html>

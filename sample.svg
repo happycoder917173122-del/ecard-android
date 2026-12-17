@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-label="落日余晖中的海边灯塔与小帆船">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#7879b4"/><stop offset=".32" stop-color="#ed9d91"/><stop offset=".61" stop-color="#ffe59a"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#edada1"/><stop offset=".58" stop-color="#7492b6"/><stop offset="1" stop-color="#3b6488"/>
+    </linearGradient>
+    <path id="pine" d="M0 0l-12 34h6l-15 21h9l-18 28h23v18h14V83h23L12 55h9L6 34h6Z"/>
+  </defs>
+  <rect width="640" height="640" fill="url(#sky)"/>
+  <circle cx="418" cy="299" r="80" fill="#fff6c1"/>
+  <path fill="#ffd8b4" d="M20 139q34-13 76-12 26-50 74-17 28-12 54 13l92 16ZM437 176q43-6 86-5 21-29 46-12 49-49 95 2v15ZM0 256l232-6-30-10q-31-37-67-15-29-13-48 10L0 242Z"/>
+  <path d="M290 186q17-5 28 10 1-16 26-21m-82 44q14-7 24 5 1-12 15-16m47-67q11-5 20 6 4-12 16-14" fill="none" stroke="#464468" stroke-width="5" stroke-linecap="round"/>
+  <path fill="#c6888e" d="M0 278q88 0 176 49l48-10 122 40h100q40-43 70-33l52-14 72-37v115H0Z"/>
+  <path fill="#987198" d="M348 367q94 3 147-11 68-33 145-37v72H0V283q112 5 214 72Z"/>
+  <path fill="url(#sea)" d="M0 372h640v268H0Z"/>
+  <path fill="#ffdea0" d="M329 373h178l-68 7 46 7-111 6 34-8ZM348 404h123l-28 4 62 1-88 6ZM385 427l63-3 26 5-72 4ZM349 446h95l-32 6ZM412 467l67 2-22 5ZM337 503l70-6 12 4ZM396 523l42 2-58 4Z"/>
+  <path fill="#544d74" d="M0 319l100 9 93 9 42 36 12 47 66 56H0Z"/>
+  <path fill="#3b5c6f" d="M0 307q59-36 121 1l67 7 47 58-123-5L0 355Z"/>
+  <g transform="translate(115 154)">
+    <path fill="#fff3cc" d="M23 48h37l13 120H10Z"/>
+    <path fill="#dc5b47" d="M14 121h54l4 31H11ZM20 61h43l3 31H17Z"/>
+    <path fill="#463b58" d="M9 20l30-22v-14h5v14l29 22ZM12 45h57v10H12ZM18 19h46v29H18Zm18 85h10v11H36Zm-3 64v-16a8 8 0 0116 0v16Z"/>
+    <path fill="#ffde8d" d="M23 23h9v19h-9ZM37 23h9v19h-9ZM51 23h9v19h-9Z"/>
+  </g>
+  <g fill="#283e53">
+    <use href="#pine" x="25" y="207"/><use href="#pine" x="65" y="237"/><use href="#pine" x="100" y="250"/>
+    <path d="M0 346l68 57 54 4 24 78 67 16 49 74 93 65H0Z"/>
+  </g>
+  <path fill="#fff2cf" d="M492 438v91h-65ZM500 461l42 68h-42Z"/>
+  <path fill="#793b55" d="M412 536h144l-29 23h-88Z"/>
+  <path d="M219 564h98m92 12h121m-213 26h46m200-192h66M279 456h53m184 153h46" fill="none" stroke="#f6c5bb" stroke-width="5" stroke-linecap="round"/>
+  <path fill="#233653" d="M0 505q60-52 144 45l69 10 52 80H0Z"/>
+  <g fill="#ffb966"><circle cx="65" cy="492" r="11"/><circle cx="125" cy="544" r="8"/><circle cx="92" cy="506" r="5"/><circle cx="158" cy="570" r="10"/><circle cx="186" cy="591" r="7"/></g>
+</svg>
