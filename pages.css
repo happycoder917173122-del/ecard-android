@@ -45,3 +45,6 @@ footer p { margin:0 }
   #examples:not([hidden]) { margin-bottom:12px }
   footer { margin-top:14px }
 }
+#examples:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:3px;border:0;background:transparent}
+#examples button{padding:5px 10px;font-size:13px;min-height:36px;background:#f7e9de}
+#examples button[aria-pressed="true"]{background:#a83744}

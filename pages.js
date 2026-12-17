@@ -2,18 +2,10 @@
   'use strict';
   const byId = id => document.getElementById(id);
   const stage = byId('card');
-  const choices = byId('examples').querySelectorAll('button');
-  const samples = {
-    T01: {
-      recipient:'小满', sender:'阿梨',
-      message:'生日快乐！\n愿你每天都有好奇心，每个愿望都有人陪你实现。'
-    },
-    T02: {
-      photo:'sample.svg', caption:'去年夏天，我们去看海', sender:'小满',
-      message:'还记得那天吗？\n风把我们的帽子吹走了，你却开心得像个小孩。新的一岁，也一起去海边吧。\n\n生日快乐，老朋友。'
-    }
-  };
-
+  for(const [id,[label]] of Object.entries(templates)){
+    const b=document.createElement('button');b.dataset.template=id;b.textContent=label;byId('examples').append(b);
+  }
+  const choices=byId('examples').querySelectorAll('button');
   // Accept only canonical unpadded base64url, including the final partial byte.
   function decode(value) {
     const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
@@ -27,17 +19,6 @@
     return bytes;
   }
 
-  function valid(card) {
-    if (card?.schemaVersion !== 1 || card.templateVersion !== 1) return false;
-    const f = card.fields;
-    const text = (value, max) => typeof value === 'string' && value.length <= max && value.trim();
-    if (!text(f?.sender,512) || !text(f.message,16000)) return false;
-    if (card.templateId === 'T01') return !!text(f.recipient,512);
-    return card.templateId === 'T02' &&
-      (f.caption == null || (typeof f.caption === 'string' && f.caption.length <= 768)) &&
-      typeof f.photo === 'string' && /^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(f.photo);
-  }
-
   async function decrypt(hash) {
     if (hash.length > 2800000) throw Error();
     const parts = hash.split('.');
@@ -46,7 +27,7 @@
     const key = await crypto.subtle.importKey('raw', decode(parts[1]), 'AES-GCM', false, ['decrypt']);
     const data = await crypto.subtle.decrypt({name:'AES-GCM', iv:decode(parts[2])}, key, decode(parts[3]));
     const card = JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(data));
-    if (!valid(card)) throw Error();
+    if (!validCard(card)) throw Error();
     return card;
   }
 
@@ -60,7 +41,7 @@
     for (const button of choices) {
       button.setAttribute('aria-pressed', String(button.dataset.template === templateId));
     }
-    display({schemaVersion:1, templateVersion:1, templateId, fields:samples[templateId]});
+    display({schemaVersion:1, templateVersion:1, templateId, fields:templates[templateId][3]});
   }
 
   let generation = 0;
@@ -71,12 +52,12 @@
     stage.hidden = true;
     byId('examples').hidden = byId('demo').hidden = !!hash;
     byId('privacy').hidden = !hash;
-    byId('title').textContent = hash ? '有一份祝福等你拆开' : '选一张生日贺卡试玩';
+    byId('title').textContent = hash ? '有一份祝福等你拆开' : '选一张贺卡试玩';
     if (typeof window.renderCard !== 'function') {
       byId('status').textContent = '贺卡资源加载失败，请刷新页面重试。';
       return;
     }
-    if (!hash) return preview('T01');
+    if (!hash) return preview('T08');
     if (!window.crypto?.subtle) {
       byId('status').textContent = '请使用新版浏览器打开完整的 HTTPS 链接。';
       return;

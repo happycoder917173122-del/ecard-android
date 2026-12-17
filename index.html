@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow,noarchive">
@@ -12,15 +12,14 @@
   <link rel="stylesheet" href="./pages.css">
   <link rel="stylesheet" href="./card.css">
   <script src="./card.js" defer></script>
+  <script defer src="./cake.js"></script><script defer src="./sky.js"></script><script defer src="./magic.js"></script><script defer src="./story.js"></script>
   <script src="./pages.js" defer></script>
-</head>
+<link rel="stylesheet" href="./cake.css"><link rel="stylesheet" href="./story.css"></head>
 <body>
   <main>
     <header><span aria-hidden="true">♥</span>一纸生日</header>
     <h1 id="title">有一份祝福等你拆开</h1>
     <div id="examples" role="group" aria-label="选择试玩模板" hidden>
-      <button type="button" data-template="T01">小狗送礼物</button>
-      <button type="button" data-template="T02">星星相册</button>
     </div>
     <noscript>请启用 JavaScript 后重新打开此页。</noscript>
     <p id="status" role="status"></p>

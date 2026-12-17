@@ -1,0 +1,27 @@
+.ck-world {
+  position:absolute; inset:0; overflow:hidden; isolation:isolate; border-radius:inherit;
+  background:radial-gradient(ellipse at 50% 39%,#fff8e8 4%,#ffdfcb 52%,#f9acc2 105%);
+  user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+  color:#852e42; text-align:center; font:14px/1.5 system-ui,sans-serif;
+}
+.ck-stage { position:absolute; left:0; top:0; width:100%; height:calc(100% - 86px); cursor:grab; touch-action:none }
+.ck-stage:active { cursor:grabbing }
+.ck-mini .ck-stage { height:100%; cursor:inherit; touch-action:auto; pointer-events:none }
+.ck-controls { position:absolute; inset:auto 0 0; height:91px; display:flex; flex-direction:column; align-items:center; gap:8px }
+.ck-note { line-height:20px; font-size:13px; color:#802c42; font-weight:500 }
+.ck-choices { display:flex; align-items:center; justify-content:center; gap:7px; width:100% }
+.ck-world button {
+  padding:0 18px; height:42px; min-height:42px; border:0; border-radius:23px;
+  background:#ab2647; color:#fffdf5; font:bold 14px/1.2 system-ui,sans-serif;
+  box-shadow:0 5px 15px #ac264623; cursor:pointer; letter-spacing:1px;
+  position:relative; isolation:isolate; overflow:hidden; touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.ck-world button.ck-mic { color:#902642; background:#fff7ea; padding:0 12px; letter-spacing:0 }
+.ck-world button[hidden] { display:none }
+.ck-world button.ck-hold::before {
+  content:''; position:absolute; inset:0; transform-origin:left; background:#d74438;
+  transform:scaleX(var(--ck-held,0)); z-index:-1;
+}
+.ck-world button:disabled { opacity:.75; cursor:default }
+.ck-world button:focus-visible { outline:3px solid #802c42; outline-offset:2px }
